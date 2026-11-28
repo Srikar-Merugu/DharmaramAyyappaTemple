@@ -25,8 +25,10 @@ const notoSansTelugu = Noto_Sans_Telugu({
 });
 
 export const metadata: Metadata = {
-  title: "Sri Ayyappa Swamy Annadanam | శ్రీ అయ్యప్ప స్వామి అన్నదానం",
-  description: "Daily Annadanam registration & batch management.",
+  title:
+    "Hariharasutha Ayyappa Swamy Temple, Dharmaram | హరిహరసుత అయ్యప్ప స్వామి దేవాలయం, ధర్మారం",
+  description:
+    "Daily Annadanam registration & batch management — Hariharasutha Ayyappa Swamy Temple Trust, Dharmaram.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

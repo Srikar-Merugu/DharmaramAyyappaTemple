@@ -55,14 +55,26 @@ async function runSeed(db: Db): Promise<void> {
       cutoffTime: "09:00",
       timezone: "Asia/Kolkata",
       disabledDates: [],
-      templeName: "Sri Ayyappa Swamy Temple",
-      templeNameTe: "శ్రీ అయ్యప్ప స్వామి దేవాలయం",
-      contactInfo: "+91 98765 43210 • Temple Annadanam Office",
+      templeName: "Hariharasutha Ayyappa Swamy Temple, Dharmaram",
+      templeNameTe: "హరిహరసుత అయ్యప్ప స్వామి దేవాలయం, ధర్మారం",
+      contactInfo: "9440466717 • 9573598385",
       allowVisitorCancel: true,
       allowWalkinOverCapacity: true,
       adminPin: process.env.DEFAULT_ADMIN_PIN || "1081",
       updatedAt: new Date(),
     });
+  } else if (existingSettings.templeName === "Sri Ayyappa Swamy Temple") {
+    await settingsCol.updateOne(
+      { _id: "default" },
+      {
+        $set: {
+          templeName: "Hariharasutha Ayyappa Swamy Temple, Dharmaram",
+          templeNameTe: "హరిహరసుత అయ్యప్ప స్వామి దేవాలయం, ధర్మారం",
+          contactInfo: "9440466717 • 9573598385",
+          updatedAt: new Date(),
+        },
+      }
+    );
   }
 
   // 3. Default 3 batches (12:30 PM, 1:30 PM, 2:30 PM — capacity 30 each)

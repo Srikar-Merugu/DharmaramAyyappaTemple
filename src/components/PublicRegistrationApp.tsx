@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  MapPin,
   Menu,
+  Phone,
   Plus,
   ShieldCheck,
   Trash2,
@@ -18,6 +20,9 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/place/Ayyappa+Swamy+Temple/data=!4m2!3m1!1s0x0:0x9038fd29fd345a62?sa=X&ved=1t:2428&ictx=111";
 import { t } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 import { formatDateLabel, type DateAvailabilityReason } from "@/lib/timezone";
@@ -1168,32 +1173,73 @@ export default function PublicRegistrationApp({
         </section>
       </main>
 
-      {/* Clean Single-Row Footer */}
-      <footer className="border-t border-[#E7DFD3] bg-white/70">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1F1B18]/70">
-          <div className="font-medium">
-            {dict.swamiSaranam} • {data?.temple.contactInfo}
-          </div>
-          <div className="flex items-center gap-5">
-            {data?.temple.allowVisitorCancel && (
-              <button
-                type="button"
-                onClick={() => {
-                  setCancelStatus(null);
-                  setShowCancelModal(true);
-                }}
-                className="text-[#5B1717] font-semibold hover:underline"
+      {/* Clean Temple Footer with Real Trust, Organizers, Phone & Google Maps */}
+      <footer className="border-t border-[#E7DFD3] bg-white/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="font-editorial text-lg text-[#5B1717]">
+                {lang === "te"
+                  ? "హరిహరసుత అయ్యప్ప స్వామి దేవాలయం ట్రస్ట్ - ధర్మారం"
+                  : "Hariharasutha Ayyappa Swamy Temple Trust - Dharmaram"}
+              </div>
+              <div className="text-xs text-[#1F1B18]/75">
+                {lang === "te"
+                  ? "ఆలయ వ్యవస్థాపకులు: శ్రీమతి, శ్రీ తాటిపెల్లి సునీత - ఈశ్వర్ గారు"
+                  : "Temple Founders: Smt. & Sri Thatipelli Sunitha - Eshwar Garu"}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <a
+                href="tel:9440466717"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E7DFD3] font-semibold text-[#1F1B18] hover:border-[#5B1717]"
               >
-                {dict.cancelCta}
-              </button>
-            )}
-            <Link
-              href="/admin/login"
-              className="inline-flex items-center gap-1 hover:text-[#5B1717]"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {dict.organizerLogin}
-            </Link>
+                <Phone className="w-3.5 h-3.5 text-[#5B1717]" />
+                9440466717
+              </a>
+              <a
+                href="tel:9573598385"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E7DFD3] font-semibold text-[#1F1B18] hover:border-[#5B1717]"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#5B1717]" />
+                9573598385
+              </a>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5B1717] text-[#FAF7F2] font-semibold hover:bg-[#3E0F0F]"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                {lang === "te" ? "గూగుల్ మ్యాప్స్" : "Google Maps"}
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-[#E7DFD3]/70 flex items-center justify-between text-xs text-[#1F1B18]/65">
+            <span>{dict.swamiSaranam}</span>
+            <div className="flex items-center gap-5">
+              {data?.temple.allowVisitorCancel && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCancelStatus(null);
+                    setShowCancelModal(true);
+                  }}
+                  className="text-[#5B1717] font-semibold hover:underline"
+                >
+                  {dict.cancelCta}
+                </button>
+              )}
+              <Link
+                href="/admin/login"
+                className="inline-flex items-center gap-1 hover:text-[#5B1717]"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                {dict.organizerLogin}
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

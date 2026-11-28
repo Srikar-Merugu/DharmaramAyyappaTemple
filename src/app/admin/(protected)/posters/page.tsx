@@ -25,9 +25,9 @@ export default function AdminPostersPage() {
   const [qrUrl, setQrUrl] = useState("");
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [temple, setTemple] = useState<TempleInfo>({
-    templeName: "Sri Ayyappa Swamy Temple",
-    templeNameTe: "శ్రీ అయ్యప్ప స్వామి దేవాలయం",
-    contactInfo: "+91 98765 43210 • Temple Annadanam Office",
+    templeName: "Hariharasutha Ayyappa Swamy Temple, Dharmaram",
+    templeNameTe: "హరిహరసుత అయ్యప్ప స్వామి దేవాలయం, ధర్మారం",
+    contactInfo: "9440466717 • 9573598385",
     cutoffTime: "09:00",
     name: "Ayyappa Season",
   });
