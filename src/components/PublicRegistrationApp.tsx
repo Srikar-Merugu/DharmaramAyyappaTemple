@@ -502,11 +502,11 @@ export default function PublicRegistrationApp({
       <main className="flex-1">
         {mode === "full" && (
           <>
-            {/* HERO: Clean, Visual, Minimal Text */}
-            <section className="relative h-[440px] sm:h-[500px] flex items-center bg-[#1F1B18] overflow-hidden">
+            {/* HERO: Real Dharmaram Temple 18 Holy Steps */}
+            <section className="relative h-[460px] sm:h-[520px] flex items-center bg-[#1F1B18] overflow-hidden">
               <Image
-                src="/images/hero-temple.jpg"
-                alt="Sri Ayyappa Swamy Temple"
+                src="/images/real-steps.jpg"
+                alt="Hariharasutha Ayyappa Swamy Temple Dharmaram - 18 Holy Steps"
                 fill
                 priority
                 sizes="100vw"
@@ -547,26 +547,36 @@ export default function PublicRegistrationApp({
             {/* VISUAL STRIP + LIVE SCHEDULE */}
             <section id="schedule" className="py-12 sm:py-16 border-b border-[#E7DFD3]">
               <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
-                {/* 2 Photos + 3 Key Facts */}
+                {/* 3 Real Temple Photos + 3 Key Facts */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                  <div className="md:col-span-7 grid grid-cols-2 gap-4">
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#E7DFD3]">
+                  <div className="md:col-span-7 grid grid-cols-3 gap-3">
+                    <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#E7DFD3]">
                       <Image
-                        src="/images/annadanam-meal.jpg"
-                        alt="Annadanam Meal"
+                        src="/images/real-ayyappa-swamy.png"
+                        alt="Sri Ayyappa Swamy Dharmaram"
                         fill
                         loading="lazy"
-                        sizes="(max-width: 768px) 50vw, 30vw"
+                        sizes="(max-width: 768px) 33vw, 20vw"
                         className="object-cover"
                       />
                     </div>
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#E7DFD3]">
+                    <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#E7DFD3]">
                       <Image
-                        src="/images/annadanam-lamps.jpg"
-                        alt="Temple Lamps"
+                        src="/images/real-steps-night.jpg"
+                        alt="Pathinettam Padi Dharmaram"
                         fill
                         loading="lazy"
-                        sizes="(max-width: 768px) 50vw, 30vw"
+                        sizes="(max-width: 768px) 33vw, 20vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#E7DFD3]">
+                      <Image
+                        src="/images/real-temple-hill.png"
+                        alt="Hariharasutha Ayyappa Temple Hill View"
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 33vw, 20vw"
                         className="object-cover"
                       />
                     </div>

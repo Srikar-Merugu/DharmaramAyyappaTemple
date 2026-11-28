@@ -143,8 +143,8 @@ export default function AdminPostersPage() {
           {/* Top Temple Hero Banner */}
           <div className="relative h-56 bg-[#29231F] overflow-hidden">
             <img
-              src="/images/hero-temple.jpg"
-              alt="Ayyappa Temple"
+              src="/images/real-steps.jpg"
+              alt="Hariharasutha Ayyappa Swamy Temple"
               className="w-full h-full object-cover object-center opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#5B1717] via-[#29231F]/60 to-transparent" />
