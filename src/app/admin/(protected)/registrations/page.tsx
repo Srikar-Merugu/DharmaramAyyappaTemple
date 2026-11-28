@@ -241,7 +241,6 @@ export default function AdminRegistrationsPage() {
           <option value="all">All Batches</option>
           <option value="batch-1">Batch 1 (12:30 PM)</option>
           <option value="batch-2">Batch 2 (1:30 PM)</option>
-          <option value="batch-3">Batch 3 (2:30 PM)</option>
         </select>
         <div className="flex gap-2">
           <select
@@ -449,7 +448,6 @@ export default function AdminRegistrationsPage() {
                 >
                   <option value="batch-1">Batch 1 (12:30)</option>
                   <option value="batch-2">Batch 2 (1:30)</option>
-                  <option value="batch-3">Batch 3 (2:30)</option>
                 </select>
               </div>
 

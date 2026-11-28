@@ -112,10 +112,16 @@ async function runSeed(db: Db): Promise<void> {
         startTime: "14:30",
         displayTime: "2:30 PM",
         capacity: 30,
-        active: true,
+        active: false,
         sortOrder: 3,
       },
     ]);
+  } else {
+    // Ensure Batch 3 (2:30 PM) is deactivated per temple schedule update
+    await batchesCol.updateOne(
+      { batchId: "batch-3" },
+      { $set: { active: false } }
+    );
   }
 
   // 4. Default organizer account

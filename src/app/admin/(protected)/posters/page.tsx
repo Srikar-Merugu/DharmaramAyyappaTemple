@@ -197,7 +197,7 @@ export default function AdminPostersPage() {
             </div>
 
             {/* Batch Timings Strip */}
-            <div className="grid grid-cols-3 gap-3 max-w-xl mx-auto">
+            <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
               <div className="bg-white rounded-xl p-3 border border-[#E9DDC9]">
                 <div className="text-[11px] font-bold text-[#5B1717] uppercase">
                   బ్యాచ్ 1 • Batch 1
@@ -215,17 +215,6 @@ export default function AdminPostersPage() {
                 </div>
                 <div className="font-editorial text-2xl font-bold text-[#29231F]">
                   1:30 PM
-                </div>
-                <div className="text-[11px] text-[#52664B] font-semibold">
-                  Max 30 Swamis
-                </div>
-              </div>
-              <div className="bg-white rounded-xl p-3 border border-[#E9DDC9]">
-                <div className="text-[11px] font-bold text-[#5B1717] uppercase">
-                  బ్యాచ్ 3 • Batch 3
-                </div>
-                <div className="font-editorial text-2xl font-bold text-[#29231F]">
-                  2:30 PM
                 </div>
                 <div className="text-[11px] text-[#52664B] font-semibold">
                   Max 30 Swamis

@@ -134,7 +134,25 @@ export default function PublicRegistrationApp({
   } | null>(null);
   const [cancelling, setCancelling] = useState(false);
 
+  const [liveIST, setLiveIST] = useState<string>("");
   const dict = t(lang);
+
+  useEffect(() => {
+    const updateClock = () => {
+      setLiveIST(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date())
+      );
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     setIdempotencyKey(makeIdempotencyKey());
@@ -589,10 +607,10 @@ export default function PublicRegistrationApp({
                         {dict.timingsTitle}
                       </h2>
                       <span className="text-xs font-mono text-[#1F1B18]/60 tabular-nums">
-                        IST {data.currentIST.timeStr}
+                        IST {liveIST || data.currentIST.timeStr}
                       </span>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {batchesForSelectedDate.map((b) => (
                         <div
                           key={b.batchId}
@@ -766,7 +784,7 @@ export default function PublicRegistrationApp({
                           <Clock className="w-3.5 h-3.5 text-[#5B1717]" />
                           3. {dict.selectBatch}
                         </label>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {batchesForSelectedDate.map((b) => {
                             const isSelected = selectedBatchId === b.batchId;
                             const dateAvail = data.dates.find(

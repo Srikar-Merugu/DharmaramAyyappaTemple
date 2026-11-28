@@ -160,7 +160,6 @@ function AttendanceContent() {
           >
             <option value="batch-1">Batch 1 (12:30 PM)</option>
             <option value="batch-2">Batch 2 (1:30 PM)</option>
-            <option value="batch-3">Batch 3 (2:30 PM)</option>
           </select>
         </div>
       </div>
